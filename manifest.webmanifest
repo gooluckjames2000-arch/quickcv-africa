@@ -1,0 +1,10 @@
+{
+  "name": "QuickCV Africa",
+  "short_name": "QuickCV",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f8f6",
+  "theme_color": "#123b35",
+  "description": "Create a professional CV from your phone.",
+  "icons": []
+}

@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123b35">
+<meta name="description" content="QuickCV Africa helps you create a clear, professional CV from your phone.">
+<link rel="manifest" href="manifest.webmanifest">
+<title>QuickCV Africa</title>
+<style>
+:root{--green:#123b35;--mint:#e8f5ef;--ink:#17231f;--muted:#66756e;--line:#dce6df;--gold:#e5b85c}
+*{box-sizing:border-box}body{margin:0;background:#f5f8f6;color:var(--ink);font-family:system-ui,-apple-system,Arial,sans-serif}
+header{background:linear-gradient(135deg,#123b35,#206b58);color:white;padding:25px 18px 28px}
+.wrap{max-width:900px;margin:auto}header h1{font-size:28px;margin:0}header p{margin:7px 0 0;color:#d6eee4}
+main{max-width:900px;margin:auto;padding:16px}
+.tabs{display:flex;gap:8px;overflow:auto;margin-bottom:14px}
+button{font:inherit;border:0;border-radius:10px;background:var(--green);color:white;padding:11px 15px;font-weight:650;cursor:pointer}
+.tabs button{white-space:nowrap;background:#e6eee9;color:var(--ink)}.tabs button.active{background:var(--green);color:white}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px;box-shadow:0 2px 9px #173b2b0a}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:12px 0 7px}
+p{line-height:1.5}.muted{color:var(--muted);font-size:14px}
+label{display:block;font-size:14px;font-weight:650;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px;border:1px solid #cbd8cf;border-radius:9px;background:white;font:inherit;color:var(--ink)}
+textarea{min-height:85px;resize:vertical}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}.secondary{background:#e8f1eb;color:var(--green)}
+.result{background:var(--mint);border-radius:10px;padding:12px;margin-top:12px}
+.hidden{display:none!important}.template{border:1px solid var(--line);border-radius:12px;padding:13px;cursor:pointer}.template.selected{outline:2px solid var(--green);background:var(--mint)}
+.template strong{display:block}.tag{display:inline-block;background:#edf4ef;color:#285b45;border-radius:99px;padding:4px 8px;font-size:12px;margin:3px}
+#cvPreview{background:white;color:#1b2822;padding:26px;border:1px solid var(--line);border-radius:10px;min-height:300px}
+#cvPreview h1{margin:0;color:#123b35;font-size:27px}#cvPreview h2{color:#206b58;border-bottom:1px solid #d8e5dc;padding-bottom:5px;margin-top:20px;font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+#cvPreview p{white-space:pre-wrap;margin:6px 0}.notice{font-size:13px;color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}header h1{font-size:25px}}
+@media print{header,.tabs,.no-print,footer,.notice{display:none!important}body{background:white}main{padding:0}.card{border:0;box-shadow:none;padding:0}#cvPreview{border:0;padding:0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>QuickCV Africa</h1><p>Create a professional CV from your phone.</p></div></header>
+<main>
+<nav class="tabs no-print">
+<button class="active" data-tab="home">Home</button>
+<button data-tab="builder">CV Builder</button>
+<button data-tab="letter">Cover Letter</button>
+<button data-tab="plans">Premium</button>
+</nav>
+<section id="home" class="tab">
+<div class="card">
+<span class="tag">Free CV builder</span><span class="tag">Phone friendly</span>
+<h2>Make your next opportunity count.</h2>
+<p>Build a clear CV, prepare a cover letter and save your documents as PDF. You can start without creating an account.</p>
+<button data-go="builder">Create my CV</button>
+</div>
+<div class="grid">
+<div class="card"><h2>Professional CV</h2><p class="muted">Add your profile, education, skills and experience.</p><button data-go="builder">Start CV</button></div>
+<div class="card"><h2>Cover letter</h2><p class="muted">Prepare a simple letter for a job application.</p><button data-go="letter">Write a letter</button></div>
+</div>
+<div class="card"><h2>Quick tips</h2><ul><li>Use a professional email address.</li><li>Check spelling and dates before sending.</li><li>Never pay someone who promises a guaranteed job.</li><li>Only include information you are comfortable sharing with an employer.</li></ul></div>
+</section>
+<section id="builder" class="tab hidden">
+<div class="card">
+<h2>CV details</h2>
+<p class="muted">Complete what applies to you. You can leave sections blank and edit your CV later on this device.</p>
+<label for="template">Choose a design</label>
+<select id="template"><option value="classic">Classic professional (Free)</option><option value="modern">Modern clean (Free)</option><option value="executive">Executive accent (Premium preview)</option></select>
+<div class="grid">
+<div><label for="name">Full name</label><input id="name" placeholder="e.g. Amina K."></div>
+<div><label for="role">Job title / target role</label><input id="role" placeholder="e.g. Sales Assistant"></div>
+</div>
+<label for="contact">Phone and email</label><input id="contact" placeholder="+225 ... | name@email.com">
+<label for="location">City and country</label><input id="location" placeholder="Abidjan, Côte d’Ivoire">
+<label for="profile">Professional profile</label><textarea id="profile" placeholder="Write 2–4 sentences about your strengths and career goal."></textarea>
+<label for="skills">Skills</label><textarea id="skills" placeholder="e.g. Customer service, communication, Microsoft Word"></textarea>
+<label for="experience">Work experience</label><textarea id="experience" placeholder="Job title — Employer — Dates&#10;Describe your responsibilities and achievements."></textarea>
+<label for="education">Education</label><textarea id="education" placeholder="Qualification — School — Year"></textarea>
+<label for="languages">Languages</label><input id="languages" placeholder="e.g. English, French">
+<label for="references">References (optional)</label><textarea id="references" placeholder="Available upon request, or add references with their permission."></textarea>
+<div class="actions no-print"><button id="preview">Preview CV</button><button id="save" class="secondary">Save on this device</button><button id="pdf">Download / Print PDF</button></div>
+<p class="notice">Privacy: this starter version saves your draft only in this browser on this device. Do not use a shared phone if you want to keep your details private.</p>
+</div>
+<div id="cvPreview" class="hidden"></div>
+</section>
+<section id="letter" class="tab hidden">
+<div class="card">
+<h2>Cover letter helper</h2>
+<label for="applicant">Your name</label><input id="applicant" placeholder="Your full name">
+<label for="employer">Employer / company</label><input id="employer" placeholder="Company name">
+<label for="position">Position you're applying for</label><input id="position" placeholder="Job title">
+<label for="strength">Why are you a good fit?</label><textarea id="strength" placeholder="Mention your relevant skills and experience."></textarea>
+<label for="letterExtra">Extra details (optional)</label><textarea id="letterExtra" placeholder="Availability, relevant achievement, or why you want the role."></textarea>
+<div class="actions no-print"><button id="makeLetter">Create letter</button><button id="letterPrint" class="secondary">Print / Save PDF</button></div>
+<div id="letterPreview" class="result hidden"></div>
+</div>
+</section>
+<section id="plans" class="tab hidden">
+<div class="card"><h2>QuickCV Premium</h2><p>Premium is planned, but payments are not enabled in this first test version.</p>
+<div class="grid">
+<div class="template"><strong>Free</strong><p class="muted">CV builder, basic designs and cover letter helper.</p><span class="tag">Available now</span></div>
+<div class="template"><strong>Premium — planned</strong><p class="muted">More CV designs, extra formatting and additional export options.</p><span class="tag">Not for sale yet</span></div>
+</div>
+<p class="notice">We will only add subscriptions after choosing a supported payment provider, testing checkout and publishing clear pricing and cancellation terms.</p>
+</div>
+<div class="card"><h2>Advertising</h2><p class="muted">Ad spaces are not active. Advertising will only be added after the app is approved by an ad provider and has a privacy policy and suitable traffic.</p></div>
+</section>
+</main>
+<footer>QuickCV Africa · Starter version · No payments or advertisements are active.</footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')];
+function go(id){tabs.forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+const ids=['template','name','role','contact','location','profile','skills','experience','education','languages','references'];
+const $=id=>document.getElementById(id);
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function cv(){
+ let v={};ids.forEach(k=>v[k]=$(k).value.trim());
+ let accent=v.template==='modern'?'#285b76':v.template==='executive'?'#95651d':'#206b58';
+ return `<article style="font-family:Arial,sans-serif;max-width:760px;margin:auto"><h1 style="color:${accent}">${esc(v.name||'Your Name')}</h1><p><b>${esc(v.role)}</b></p><p>${esc(v.contact)}${v.location?' · '+esc(v.location):''}</p><h2>PROFILE</h2><p>${esc(v.profile).replace(/\n/g,'<br>')}</p><h2>SKILLS</h2><p>${esc(v.skills).replace(/\n/g,'<br>')}</p><h2>EXPERIENCE</h2><p>${esc(v.experience).replace(/\n/g,'<br>')}</p><h2>EDUCATION</h2><p>${esc(v.education).replace(/\n/g,'<br>')}</p><h2>LANGUAGES</h2><p>${esc(v.languages)}</p><h2>REFERENCES</h2><p>${esc(v.references)}</p></article>`;
+}
+function preview(){ $('cvPreview').innerHTML=cv();$('cvPreview').classList.remove('hidden'); }
+$('preview').onclick=preview;
+$('save').onclick=()=>{let v={};ids.forEach(k=>v[k]=$(k).value);localStorage.setItem('quickcv_draft',JSON.stringify(v));alert('Your draft has been saved on this device.');};
+try{let v=JSON.parse(localStorage.getItem('quickcv_draft')||'{}');ids.forEach(k=>{if(v[k]!==undefined)$(k).value=v[k];});}catch(e){}
+$('pdf').onclick=()=>{preview();window.print();};
+function letterHTML(){let n=$('applicant').value.trim(),co=$('employer').value.trim(),p=$('position').value.trim(),s=$('strength').value.trim(),x=$('letterExtra').value.trim();return `<div style="white-space:pre-wrap;line-height:1.6">${esc(n||'[Your name]')}<br>${esc(co||'[Company name]')}<br><br>Dear Hiring Manager,<br><br>I am writing to apply for the ${esc(p||'[position]')} role. ${esc(s||'[Explain why your skills and experience make you a good fit.]')} ${esc(x)}<br><br>Thank you for considering my application. I would welcome the opportunity to discuss how I can contribute to your team.<br><br>Kind regards,<br>${esc(n||'[Your name]')}</div>`;}
+$('makeLetter').onclick=()=>{$('letterPreview').innerHTML=letterHTML();$('letterPreview').classList.remove('hidden');};
+$('letterPrint').onclick=()=>{$('letterPreview').innerHTML=letterHTML();$('letterPreview').classList.remove('hidden');window.print();};
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
