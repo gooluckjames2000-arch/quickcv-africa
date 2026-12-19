@@ -146,12 +146,38 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <div class="card"><h2>Advertising</h2><p class="muted">Ad spaces are not active. Advertising will only be added after the app is approved by an ad provider and has a privacy policy and suitable traffic.</p></div>
 </section>
 </main>
+ 
+<section id="tips" class="tab hidden">
+  <div class="card">
+    <h2>Career Tips and Job Preparation</h2>
+    <p>Practical advice to help you prepare for job opportunities across Africa.</p>
+
+    <h3>1. How to write a professional CV</h3>
+    <p>Use a clear layout, include your contact details, education, skills and relevant work experience. Keep your information accurate and easy to read.</p>
+
+    <h3>2. How to prepare for an interview</h3>
+    <p>Research the company, arrive on time, dress appropriately and practise explaining your experience and strengths.</p>
+
+    <h3>3. How to write a job application email</h3>
+    <p>Use a clear subject line, greet the employer professionally, briefly introduce yourself and attach the correct CV.</p>
+
+    <h3>4. Skills employers value</h3>
+    <p>Communication, teamwork, problem-solving, reliability and willingness to learn can help you stand out.</p>
+
+    <h3>5. Common CV mistakes to avoid</h3>
+    <p>Check spelling, use accurate dates, avoid unnecessary personal information and never invent qualifications or experience.</p>
+
+    <h3>6. How to improve your chances of getting hired</h3>
+    <p>Adapt your CV to each position, highlight relevant skills and follow the application instructions carefully.</p>
+  </div>
+</section>
+ 
 <footer>QuickCV Africa · Starter version · No payments or advertisements are active.</footer>
 <script>
 const tabs=[...document.querySelectorAll('.tab')];
 function go(id){tabs.forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
-document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
+dedocument.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 const ids=['template','name','role','contact','location','profile','skills','experience','education','languages','references'];
 const $=id=>document.getElementById(id);
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
