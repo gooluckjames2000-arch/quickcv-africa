@@ -188,7 +188,7 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function cv(){
  let v={};ids.forEach(k=>v[k]=$(k).value.trim());
  let accent=v.template==='modern'?'#285b76':v.template==='executive'?'#95651d':'#206b58';
- return `<article style="font-family:Arial,sans-serif;max-width:760px;margin:auto"><h1 style="color:${accent}">${esc(v.name||'Your Name')}</h1><p><b>${esc(v.role)}</b></p><p>${esc(v.contactinfo)}${v.location?' · '+esc(v.location):''}</p><h2>PROFILE</h2><p>${esc(v.profile).replace(/\n/g,'<br>')}</p><h2>SKILLS</h2><p>${esc(v.skills).replace(/\n/g,'<br>')}</p><h2>EXPERIENCE</h2><p>${esc(v.experience).replace(/\n/g,'<br>')}</p><h2>EDUCATION</h2><p>${esc(v.education).replace(/\n/g,'<br>')}</p><h2>LANGUAGES</h2><p>${esc(v.languages)}</p><h2>REFERENCES</h2><p>${esc(v.references)}</p></article>`;
+ return `<article style="font-family:Arial,sans-serif;max-width:760px;margin:auto"><h1 style="color:${accent}">${esc(v.name||'Your Name')}</h1><p><b>${esc(v.role)}</b></p><p>${esc(v.contactInfo)}${v.location?' · '+esc(v.location):''}</p><h2>PROFILE</h2><p>${esc(v.profile).replace(/\n/g,'<br>')}</p><h2>SKILLS</h2><p>${esc(v.skills).replace(/\n/g,'<br>')}</p><h2>EXPERIENCE</h2><p>${esc(v.experience).replace(/\n/g,'<br>')}</p><h2>EDUCATION</h2><p>${esc(v.education).replace(/\n/g,'<br>')}</p><h2>LANGUAGES</h2><p>${esc(v.languages)}</p><h2>REFERENCES</h2><p>${esc(v.references)}</p></article>`;
 }
 function preview(){ $('cvPreview').innerHTML=cv();$('cvPreview').classList.remove('hidden'); }
 $('preview').onclick=preview;
