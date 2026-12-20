@@ -114,7 +114,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:22px}
 <div><label for="name">Full name</label><input id="name" placeholder="e.g. Amina K."></div>
 <div><label for="role">Job title / target role</label><input id="role" placeholder="e.g. Sales Assistant"></div>
 </div>
-<label for="contactinfo">Phone and email</label><input id="contactinfo" placeholder="+225 ... | name@email.com">
+<label for="contactInfo">Phone and email</label><input id="contactInfo" placeholder="+225 ... | name@email.com">
 <label for="location">City and country</label><input id="location" placeholder="Abidjan, Côte d’Ivoire">
 <label for="profile">Professional profile</label><textarea id="profile" placeholder="Write 2–4 sentences about your strengths and career goal."></textarea>
 <label for="skills">Skills</label><textarea id="skills" placeholder="e.g. Customer service, communication, Microsoft Word"></textarea>
@@ -182,7 +182,7 @@ const tabs=[...document.querySelectorAll('.tab')];
 function go(id){tabs.forEach(x=>x.classList.toggle('hidden',x.id!==id));document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>go(b.dataset.tab));
 document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
-const ids=['template','name','role','contactinfo','location','profile','skills','experience','education','languages','references'];
+const ids=['template','name','role','contactInfo','location','profile','skills','experience','education','languages','references'];
 const $=id=>document.getElementById(id);
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function cv(){
